@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ange-Elie!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap');
+
+        :root {
+            --glass-bg: rgba(20, 20, 20, 0.65);
+            --glass-border: rgba(191, 85, 236, 0.3);
+            --glow: 0 0 15px rgba(191, 85, 236, 0.4);
+            --text-color: #ffffff;
+            --accent-purple: #bf55ec;
+            
+            /* Glassy Gradients (Semi-transparent) */
+            --btn-purple-glass: linear-gradient(135deg, rgba(218, 34, 255, 0.4) 0%, rgba(151, 51, 238, 0.4) 100%);
+            --btn-red-glass: linear-gradient(135deg, rgba(255, 65, 108, 0.4) 0%, rgba(255, 75, 43, 0.4) 100%);
+            --btn-green-glass: linear-gradient(135deg, rgba(17, 153, 142, 0.4) 0%, rgba(56, 239, 125, 0.4) 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #1a1a1a;
+            background-image: url('Tela Inicial.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* --- LAYOUT & SECTIONS --- */
+        #main-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+        }
+
+        .section.visible { display: flex; }
+        .section.active { opacity: 1; }
+
+        /* --- NAVIGATION DOTS --- */
+        .nav-dots {
+            position: fixed; right: 15px; top: 50%; transform: translateY(-50%);
+            z-index: 100; display: flex; flex-direction: column; gap: 12px;
+        }
+        .dot {
+            width: 8px; height: 8px; background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%; cursor: pointer; transition: all 0.3s;
+        }
+        .dot.active {
+            background: var(--accent-purple); transform: scale(1.4);
+            box-shadow: 0 0 10px var(--accent-purple);
+        }
+
+        /* --- GLASSY BOX --- */
+        .glass-box {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            width: 90%;
+            max-width: 380px;
+            box-shadow: var(--glow);
+            animation: floatAndGlow 6s ease-in-out infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            will-change: transform, box-shadow;
+        }
+
+        @keyframes floatAndGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(191, 85, 236, 0.3); transform: translateY(0px); }
+            50% { box-shadow: 0 0 25px rgba(191, 85, 236, 0.6); transform: translateY(-6px); }
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #fff;
+            margin-bottom: 0.3rem;
+            line-height: 1.1;
+            text-shadow: 0 0 5px #fff, 0 0 15px var(--accent-purple);
+        }
+        
+        p { 
+            font-size: 0.85rem;
+            line-height: 1.6; 
+            margin-bottom: 1rem; 
+            font-weight: 300;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+        }
+        
+        .small-text { font-size: 0.7rem; opacity: 0.8; margin-top: 5px; }
+
+        /* --- GLASSY BUTTONS --- */
+        .btn {
+            padding: 10px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2); /* Glass border */
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            
+            /* Glassy Backgrounds */
+            background: var(--btn-purple-glass);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Moving Shine Effect on Hover */
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .btn:hover::before { left: 100%; }
+        
+        .btn-red { background: var(--btn-red-glass); }
+        .btn-green { background: var(--btn-green-glass); }
+
+        .btn-group {
+            display: flex; gap: 10px; margin-top: 10px;
+            opacity: 0; pointer-events: none; transition: opacity 0.5s;
+        }
+        .btn-group.visible { opacity: 1; pointer-events: auto; }
+
+        video {
+            width: 100%; max-height: 220px; border-radius: 8px; margin-top: 10px;
+            border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            transform: translateZ(0);
+        }
+
+        .page-number {
+            position: absolute; top: 10px; right: 15px;
+            font-size: 1rem; font-family: 'Dancing Script', cursive; color: var(--accent-purple); 
+        }
+
+        #popup-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s;
+        }
+        #popup-img { max-width: 90%; max-height: 80%; border-radius: 10px; box-shadow: 0 0 30px white; }
+
+        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+        .fade-element { opacity: 0; transition: opacity 1s; }
+        .fade-element.visible { opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="bg_music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="popup-overlay"><img id="popup-img" src="" alt="Popup"></div>
+    <canvas id="confetti-canvas"></canvas>
+    <div class="nav-dots" id="navDots"></div>
+
+    <div id="main-container">
+        <!-- SECTION 0 -->
+        <div class="section visible active" id="sec-0">
+            <div class="glass-box">
+                <h1>Welcome</h1>
+                <p>Put your headphones on.</p>
+                <button class="btn" onclick="startExperience()">Start & Full Screen</button>
+            </div>
+        </div>
+        <!-- SECTION 1 -->
+        <div class="section" id="sec-1">
+            <div class="glass-box">
+                <h1>HAPPY BIRTHDAY<br>AN-GELIE GOW</h1>
+                <p class="small-text">my gift for you 😼💐💐💐</p>
+                <video id="vid-1" playsinline loop>
+                    <source src="intro_video.mp4" type="video/mp4">
+                    <p style="color:red; font-size:0.7rem;">(Video file missing)</p>
+                </video>
+                <div id="btn-container-1" class="btn-group" style="flex-direction: column; align-items: center;">
+                    <button class="btn" onclick="nextSection()">Next Part</button>
+                    <p class="small-text">i hope u like it tho</p>
+                </div>
+            </div>
+        </div>
+        <!-- SECTION 2 -->
+        <div class="section" id="sec-2">
+            <div class="glass-box" style="border-color: #d4af37;">
+                <h1>My Amazing Letter</h1>
+                <p>Written just for you.</p>
+                <button class="btn" onclick="nextSection()">Read Letter</button>
+            </div>
+        </div>
+        <!-- SECTION 3 -->
+        <div class="section" id="sec-3">
+            <div class="glass-box">
+                <span class="page-number">1</span>
+                <p>Hi Ange-Elii Banez Gow, I want to start this letter by saying I really hope and wish you enjoy this day and each day moving forward in your life. 🫶🫶🫶</p>
+                <div class="btn-group" id="opts-3">
+                    <button class="btn btn-red" onclick="triggerPopup('sybpn.jpg')">SBAPN</button>
+                    <button class="btn btn-green" onclick="nextSection()">I Hope So Too</button>
+                </div>
+            </div>
+        </div>
+        <!-- SECTION 4 -->
+        <div class="section" id="sec-4">
+            <div class="glass-box">
+                <span class="page-number">2</span>
+                <p>Im really so fcking greatful we became friends. U taught me shit I did not know along with life lesson that I will remember 🙂‍↕️🙂‍↕️🙂‍↕️. As a friend, I really love the way u often single handedly made the whole vibe of the room joyfull. 🤭🤭🤭</p>
+                <div class="btn-group" id="opts-4">
+                    <button class="btn btn-red" onclick="triggerPopup('sybpn.jpg')">SBAPN</button>
+                    <button class="btn btn-green" onclick="nextSection()">Next Daddy</button>
+                </div>
+            </div>
+        </div>
+        <!-- SECTION 5 -->
+        <div class="section" id="sec-5">
+            <div class="glass-box">
+                <span class="page-number">3</span>
+                <p>I know dagay kaayo ko ga chat. But I still want to open those tiktoks kay somehow enjoyable man tanan imong gi send (and realatable) 🥲🥲🥲. Im really sorry if dili ko ka tanaw or reply kay its either I was busy, nakatulog, nagdula or nag agpas-agpas kay late nasad ko. 😘😘😘</p>
+                <div class="btn-group" id="opts-5">
+                    <button class="btn btn-red" onclick="triggerPopup('sybpn.jpg')">SBAPN</button>
+                    <button class="btn btn-green" onclick="nextSection()">Continue Ajusii</button>
+                </div>
+            </div>
+        </div>
+        <!-- SECTION 6 -->
+        <div class="section" id="sec-6">
+            <div class="glass-box">
+                <span class="page-number">4</span>
+                <p>As a friend I really love how u have Morals, Self Awareness, a Big Heart especially sa imong friends along with empathy and Common Sense that majority lacks 😒😒😒. I was suprised sa imong past, but to the person u once were, Im sorry u have to grow up so fast, U needed to. But im pretty sure the grown up you is very proud of you. Just for surviving. And very happy to look back and see how far u have come.☺️☺️☺️</p>
+                <div class="btn-group" id="opts-6">
+                    <button class="btn btn-red" onclick="triggerPopup('sybpn.jpg')">SBAPN</button>
+                    <button class="btn btn-green" onclick="nextSection()">Wehh</button>
+                </div>
+            </div>
+        </div>
+        <!-- SECTION 7 -->
+        <div class="section" id="sec-7">
+            <div class="glass-box">
+                <span class="page-number">5</span>
+                <p>Remember Ajussi You are:</p>
+                <ul style="text-align: left; font-size: 0.85rem; margin-bottom: 10px; padding-left: 20px; font-weight:300;">
+                    <li>Lovable</li>
+                    <li>Beautiful</li>
+                    <li>Worthy</li>
+                    <li> YOU ARE YOU</li>
+                </ul>
+                <p>And I can vouch for that. You Deserve ALL the best of this World. I hope you see it and never settle for less. You are Rare and I hope u never forget that.</p>
+                <p>🫡🫡🫡</p>
+                <div class="btn-group" id="opts-7">
+                    <button class="btn btn-red" onclick="triggerPopup('sybpn.jpg')">SBAPN</button>
+                    <button class="btn btn-green" onclick="nextSection()">OKAY !</button>
+                </div>
+            </div>
+        </div>
+        <!-- SECTION 8 -->
+        <div class="section" id="sec-8">
+            <div class="glass-box">
+                <p class="fade-element" id="joke-1">Btw mag 17 naka?</p>
+                <p class="fade-element" id="joke-2" style="font-size: 0.7rem; opacity: 0.7;">So 16 ka sauna?</p>
+                <p class="fade-element" id="joke-3" style="font-size: 1.3rem; font-weight: bold;">6</p>
+                <p class="fade-element" id="joke-4" style="font-size: 1.8rem; color: #ff0000;">7????</p>
+                <!-- UPDATED IMAGE SRC HERE -->
+                <img id="joke-gif" class="fade-element" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExMXlqbnh2MzBjNWQ2bmkxMWt2MXF6ZTh2NHV5NzJrOTd1bzM2ZTN0bSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/lC2dZUZzxLuoc5yHqv/giphy.gif" style="width: 150px; border-radius: 10px; margin: 10px 0;">
+                <div class="btn-group" id="opts-8">
+                    <button class="btn btn-red" onclick="triggerPopup('sybpn.jpg')">SBAPN</button>
+                    <button class="btn btn-green" onclick="triggerPopup('reaction.gif')">CORNEY !</button>
+                </div>
+            </div>
+        </div>
+        <!-- SECTION 9 -->
+        <div class="section" id="sec-9">
+            <div class="glass-box">
+                <h1>And again,<br>HAPPY BIRTHDAYY HAMNIDA</h1>
+                <!-- UPDATED TO LOOP -->
+                <video id="vid-final" playsinline loop>
+                    <source src="final_video.mp4" type="video/mp4">
+                    <p style="color:red; font-size:0.7rem;">(Video file missing)</p>
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- TIMING CONFIG (ms) ---
+        const TIMING = {
+            vid1_button_delay: 7800,
+            letter_opts_delay: 3800,
+            joke_opts_delay: 2800
+        };
+
+        let currentSection = 0;
+        const totalSections = 10;
+        const audio = document.getElementById('bgMusic');
+        const popupOverlay = document.getElementById('popup-overlay');
+        const popupImg = document.getElementById('popup-img');
+        const dotsContainer = document.getElementById('navDots');
+
+        // Init Dots
+        for(let i=0; i<totalSections; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if(i===0) dot.classList.add('active');
+            dot.onclick = () => scrollToSection(i); 
+            dotsContainer.appendChild(dot);
+        }
+
+        // --- TRANSITION LOGIC ---
+        function scrollToSection(index) {
+            if(index < 0 || index >= totalSections || index === currentSection) return;
+            
+            // 1. Get Elements
+            const oldSec = document.getElementById(`sec-${currentSection}`);
+            const newSec = document.getElementById(`sec-${index}`);
+
+            // 2. Fade Out Old
+            if(oldSec) {
+                oldSec.classList.remove('active');
+                setTimeout(() => {
+                    oldSec.classList.remove('visible');
+                }, 600);
+            }
+
+            // 3. Audio & Video Management
+            document.querySelectorAll('video').forEach(v => v.pause());
+            if(audio.paused) audio.play().catch(()=>{});
+
+            // 4. Show New
+            setTimeout(() => {
+                if(newSec) {
+                    newSec.classList.add('visible');
+                    void newSec.offsetWidth; 
+                    newSec.classList.add('active');
+                }
+                handleSectionEvents(index);
+            }, 600); 
+
+            currentSection = index;
+            document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === index));
+        }
+
+        function nextSection() { scrollToSection(currentSection + 1); }
+
+
+        function startExperience() {
+            nextSection();
+            try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); } catch(e){}
+            try { audio.play().catch(()=>{}); } catch(e){}
+        }
+
+        function handleSectionEvents(index) {
+            const playVideoSafe = (vidId, btnContainerId, delay, isLooping = false, buttonDelay = 0) => {
+                setTimeout(() => {
+                    const vid = document.getElementById(vidId);
+                    const btnContainer = btnContainerId ? document.getElementById(btnContainerId) : null;
+                    if(!vid) return;
+
+                    if (isLooping) vid.loop = true;
+                    vid.play().then(() => audio.pause()).catch(() => vid.controls = true);
+
+                    if (isLooping) {
+                        setTimeout(() => { if(btnContainer) btnContainer.classList.add('visible'); }, buttonDelay);
+                    } else {
+                        vid.onended = () => { audio.play(); if(btnContainer) btnContainer.classList.add('visible'); };
+                        if(btnContainer) setTimeout(() => btnContainer.classList.add('visible'), 6000);
+                    }
+                }, delay);
+            };
+
+            if (index === 1) playVideoSafe('vid-1', 'btn-container-1', 1000, true, TIMING.vid1_button_delay);
+            
+            if (index >= 3 && index <= 7) {
+                setTimeout(() => {
+                    const el = document.getElementById(`opts-${index}`);
+                    if(el) el.classList.add('visible');
+                }, TIMING.letter_opts_delay);
+            }
+
+            if (index === 8) {
+                ['joke-1', 'joke-2', 'joke-3', 'joke-4', 'joke-gif'].forEach((id, i) => {
+                    setTimeout(() => {
+                        const el = document.getElementById(id);
+                        if(el) el.classList.add('visible');
+                    }, i * 500);
+                });
+                setTimeout(() => {
+                    document.getElementById('opts-8').classList.add('visible');
+                }, TIMING.joke_opts_delay);
+            }
+
+            if (index === 9) {
+                startConfetti();
+                // UPDATED: isLooping = true for final video
+                playVideoSafe('vid-final', null, 500, true);
+            }
+        }
+
+        function triggerPopup(imageSrc) {
+            popupImg.src = imageSrc;
+            popupOverlay.style.opacity = '1';
+            setTimeout(() => {
+                popupOverlay.style.opacity = '0';
+                setTimeout(() => nextSection(), 300);
+            }, 1000);
+        }
+
+        function startConfetti() {
+            const canvas = document.getElementById("confetti-canvas");
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const pieces = Array.from({length: 150}, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                size: Math.random() * 8 + 4,
+                speed: Math.random() * 3 + 2,
+                color: ['#bf55ec', '#d4af37', '#ffffff', '#ff69b4'][Math.floor(Math.random() * 4)],
+                angle: Math.random() * 6
+            }));
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.y += p.speed; p.x += Math.sin(p.angle);
+                    if (p.y > canvas.height) p.y = 0;
+                    ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
